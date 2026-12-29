@@ -1,0 +1,82 @@
+force_on:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+    duration:
+      selector:
+        duration:
+force_off:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+    duration:
+      selector:
+        duration:
+cancel:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+defer_until_grid:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+start_now:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+reset_learning:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+set_priority:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+    value:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+set_shed_level:
+  fields:
+    level:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 50
+restore_all:
+backup_config:
+summary:
+check_resume:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: load_manager
+    pause:
+      selector:
+        duration:

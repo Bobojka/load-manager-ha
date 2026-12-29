@@ -1,0 +1,2012 @@
+{
+ "schema": 1,
+ "version": 5,
+ "automation": true,
+ "limits": {
+  "inverter": {
+   "soft_w": 5500,
+   "soft_window_s": 30,
+   "hard_w": 6000,
+   "hard_window_s": 2,
+   "peak_trigger_w": 11000,
+   "restore_margin_w": 500,
+   "restore_hold_s": 60,
+   "settle_s": 5,
+   "load_max_age_s": 15
+  },
+  "input": {
+   "continuous_a": 25,
+   "window_s": 10,
+   "overload_a": 32,
+   "overload_s": 2
+  }
+ },
+ "grid": {
+  "lost_confirm_s": 10,
+  "stable_s": 300,
+  "v_min": 200
+ },
+ "charge": {
+  "max_a": 60,
+  "min_a": 0,
+  "step_a": 10,
+  "min_interval_s": 60
+ },
+ "outage": {
+  "battery_kwh": 20.48,
+  "cutoff_soc": 10,
+  "critical_w": 0,
+  "fallback_h": 24,
+  "auto_levels": false
+ },
+ "time_profiles": [],
+ "economy_levels": [],
+ "devices": [
+  {
+   "id": "x",
+   "name": "Бойлер",
+   "class": "sheddable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "floor",
+   "name": "Підлога",
+   "class": "sheddable",
+   "priority": 5,
+   "nominal_w": 800,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "normal",
+   "name": "normal",
+   "class": "sheddable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "critical",
+   "name": "critical",
+   "class": "critical",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "monitor",
+   "name": "monitor",
+   "class": "monitor_only",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "boiler",
+   "name": "boiler",
+   "class": "sheddable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   },
+   "stages": {
+    "finish_w": 0.1,
+    "finish_s": 86400,
+    "stages": [
+     {
+      "id": "hold",
+      "name": "Тримає",
+      "min_w": 0,
+      "max_w": 50,
+      "hold_s": 20,
+      "locked": false,
+      "priority_delta": 0
+     },
+     {
+      "id": "heat",
+      "name": "Гріє",
+      "min_w": 50,
+      "max_w": 4000,
+      "hold_s": 5,
+      "locked": false,
+      "priority_delta": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "climate",
+   "name": "climate",
+   "class": "sheddable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "heating",
+   "name": "heating",
+   "class": "sheddable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   }
+  },
+  {
+   "id": "washer",
+   "name": "washer",
+   "class": "deferrable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   },
+   "stages": {
+    "finish_w": 4,
+    "finish_s": 300,
+    "stages": [
+     {
+      "id": "pause",
+      "name": "Пауза",
+      "min_w": 4,
+      "max_w": 60,
+      "hold_s": 60,
+      "locked": false,
+      "priority_delta": 0
+     },
+     {
+      "id": "wash",
+      "name": "Прання",
+      "min_w": 60,
+      "max_w": 300,
+      "hold_s": 30,
+      "locked": false,
+      "priority_delta": 0
+     },
+     {
+      "id": "spin",
+      "name": "Віджим",
+      "min_w": 300,
+      "max_w": 1000,
+      "hold_s": 20,
+      "locked": true,
+      "priority_delta": 0
+     },
+     {
+      "id": "heat",
+      "name": "Нагрів",
+      "min_w": 1000,
+      "max_w": 3000,
+      "hold_s": 15,
+      "locked": false,
+      "priority_delta": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "dishwasher",
+   "name": "dishwasher",
+   "class": "deferrable",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   },
+   "stages": {
+    "finish_w": 3,
+    "finish_s": 600,
+    "stages": [
+     {
+      "id": "dry",
+      "name": "Сушіння",
+      "min_w": 3,
+      "max_w": 30,
+      "hold_s": 60,
+      "locked": false,
+      "priority_delta": 0
+     },
+     {
+      "id": "wash",
+      "name": "Миття",
+      "min_w": 30,
+      "max_w": 500,
+      "hold_s": 30,
+      "locked": false,
+      "priority_delta": 0
+     },
+     {
+      "id": "heat",
+      "name": "Нагрів",
+      "min_w": 1000,
+      "max_w": 3000,
+      "hold_s": 15,
+      "locked": false,
+      "priority_delta": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "oven",
+   "name": "oven",
+   "class": "monitor_only",
+   "priority": 10,
+   "defer": {
+    "margin_min": 15
+   },
+   "stages": {
+    "finish_w": 100,
+    "finish_s": 900,
+    "stages": [
+     {
+      "id": "heat",
+      "name": "Гріє",
+      "min_w": 800,
+      "max_w": 5000,
+      "hold_s": 10,
+      "locked": false,
+      "priority_delta": 0
+     }
+    ]
+   }
+  }
+ ],
+ "sources": {
+  "load_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 15
+   }
+  ],
+  "soc": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "grid": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "grid_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "charge_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "grid_hz": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "grid_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 15
+   }
+  ],
+  "inverter_t": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_a_avg": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_a_sum": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_export_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_hz": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_import_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_kvarh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_n_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_net_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_pf": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_total_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_trip_export_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_trip_import_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_trip_kwh": [
+   {
+    "src": "modbus",
+    "max_age_s": 180
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_v12": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_v23": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_v31": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_v_avg": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_va": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_var": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_vll_avg": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "meter_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_cell_max": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_cell_min": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_soc": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_t1": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_t2": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_t3": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_t4": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack1_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_cell_max": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_cell_min": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_soc": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_t1": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_t2": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_t3": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_t4": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack2_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_cell_max": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_cell_min": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_soc": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_t1": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_t2": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_t3": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_t4": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack3_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_cell_max": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_cell_min": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_soc": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_t1": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_t2": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_t3": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_t4": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "pack4_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 30
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_pf": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_va": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_var": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase1_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_pf": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_va": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_var": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase2_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_a": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_pf": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_v": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_va": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_var": [
+   {
+    "src": "modbus",
+    "max_age_s": 15
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ],
+  "phase3_w": [
+   {
+    "src": "modbus",
+    "max_age_s": 5
+   },
+   {
+    "src": "ha",
+    "max_age_s": 30
+   }
+  ]
+ },
+ "modbus": [
+  {
+   "signal": "load_w",
+   "func": 3,
+   "reg": 178,
+   "kind": "i16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "grid_w",
+   "func": 3,
+   "reg": 169,
+   "kind": "i16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "grid_v",
+   "func": 3,
+   "reg": 150,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "grid",
+   "func": 3,
+   "reg": 194,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "soc",
+   "func": 3,
+   "reg": 184,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "grid_hz",
+   "func": 3,
+   "reg": 79,
+   "kind": "u16",
+   "scale": 0.01,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "charge_a",
+   "func": 3,
+   "reg": 230,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "inverter_t",
+   "func": 3,
+   "reg": 91,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_v",
+   "func": 3,
+   "reg": 10040,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_a",
+   "func": 3,
+   "reg": 10041,
+   "kind": "i16",
+   "scale": -0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_t1",
+   "func": 3,
+   "reg": 10042,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_t2",
+   "func": 3,
+   "reg": 10043,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_t3",
+   "func": 3,
+   "reg": 10044,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_t4",
+   "func": 3,
+   "reg": 10045,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_soc",
+   "func": 3,
+   "reg": 10047,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_cell_max",
+   "func": 3,
+   "reg": 10054,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack1_cell_min",
+   "func": 3,
+   "reg": 10055,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_v",
+   "func": 3,
+   "reg": 10078,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_a",
+   "func": 3,
+   "reg": 10079,
+   "kind": "i16",
+   "scale": -0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_t1",
+   "func": 3,
+   "reg": 10080,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_t2",
+   "func": 3,
+   "reg": 10081,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_t3",
+   "func": 3,
+   "reg": 10082,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_t4",
+   "func": 3,
+   "reg": 10083,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_soc",
+   "func": 3,
+   "reg": 10085,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_cell_max",
+   "func": 3,
+   "reg": 10092,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack2_cell_min",
+   "func": 3,
+   "reg": 10093,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_v",
+   "func": 3,
+   "reg": 10116,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_a",
+   "func": 3,
+   "reg": 10117,
+   "kind": "i16",
+   "scale": -0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_t1",
+   "func": 3,
+   "reg": 10118,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_t2",
+   "func": 3,
+   "reg": 10119,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_t3",
+   "func": 3,
+   "reg": 10120,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_t4",
+   "func": 3,
+   "reg": 10121,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_soc",
+   "func": 3,
+   "reg": 10123,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_cell_max",
+   "func": 3,
+   "reg": 10130,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack3_cell_min",
+   "func": 3,
+   "reg": 10131,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_v",
+   "func": 3,
+   "reg": 10154,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_a",
+   "func": 3,
+   "reg": 10155,
+   "kind": "i16",
+   "scale": -0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_t1",
+   "func": 3,
+   "reg": 10156,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_t2",
+   "func": 3,
+   "reg": 10157,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_t3",
+   "func": 3,
+   "reg": 10158,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_t4",
+   "func": 3,
+   "reg": 10159,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 1000,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_soc",
+   "func": 3,
+   "reg": 10161,
+   "kind": "u16",
+   "scale": 0.1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_cell_max",
+   "func": 3,
+   "reg": 10168,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "pack4_cell_min",
+   "func": 3,
+   "reg": 10169,
+   "kind": "u16",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 10,
+   "bus": 0,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_v",
+   "func": 4,
+   "reg": 0,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_v",
+   "func": 4,
+   "reg": 2,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_v",
+   "func": 4,
+   "reg": 4,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_a",
+   "func": 4,
+   "reg": 6,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_a",
+   "func": 4,
+   "reg": 8,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_a",
+   "func": 4,
+   "reg": 10,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_w",
+   "func": 4,
+   "reg": 12,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_w",
+   "func": 4,
+   "reg": 14,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_w",
+   "func": 4,
+   "reg": 16,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 1,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_va",
+   "func": 4,
+   "reg": 18,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_va",
+   "func": 4,
+   "reg": 20,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_va",
+   "func": 4,
+   "reg": 22,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_var",
+   "func": 4,
+   "reg": 24,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_var",
+   "func": 4,
+   "reg": 26,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_var",
+   "func": 4,
+   "reg": 28,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase1_pf",
+   "func": 4,
+   "reg": 30,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase2_pf",
+   "func": 4,
+   "reg": 32,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "phase3_pf",
+   "func": 4,
+   "reg": 34,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_w",
+   "func": 4,
+   "reg": 52,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_va",
+   "func": 4,
+   "reg": 56,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_var",
+   "func": 4,
+   "reg": 60,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_pf",
+   "func": 4,
+   "reg": 62,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_hz",
+   "func": 4,
+   "reg": 70,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_n_a",
+   "func": 4,
+   "reg": 224,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_v12",
+   "func": 4,
+   "reg": 200,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_v23",
+   "func": 4,
+   "reg": 202,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_v31",
+   "func": 4,
+   "reg": 204,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_v_avg",
+   "func": 4,
+   "reg": 42,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_a_avg",
+   "func": 4,
+   "reg": 46,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_a_sum",
+   "func": 4,
+   "reg": 48,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_vll_avg",
+   "func": 4,
+   "reg": 206,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 5,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_import_kwh",
+   "func": 4,
+   "reg": 72,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_export_kwh",
+   "func": 4,
+   "reg": 74,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_total_kwh",
+   "func": 4,
+   "reg": 342,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_kvarh",
+   "func": 4,
+   "reg": 344,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_net_kwh",
+   "func": 4,
+   "reg": 396,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_trip_kwh",
+   "func": 4,
+   "reg": 384,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_trip_import_kwh",
+   "func": 4,
+   "reg": 388,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  },
+  {
+   "signal": "meter_trip_export_kwh",
+   "func": 4,
+   "reg": 390,
+   "kind": "f32",
+   "scale": 1,
+   "offset": 0,
+   "every_s": 60,
+   "bus": 1,
+   "slave": 1
+  }
+ ],
+ "fans": {
+  "on_c": 35,
+  "full_c": 55,
+  "min_pct": 20
+ }
+}

@@ -1,0 +1,35 @@
+# Скопіювати в config/custom_sentences/uk/load_manager.yaml і перезапустити HA.
+language: uk
+intents:
+  LoadManagerSummary:
+    data:
+      - sentences:
+          - "(що|як) (з|там) (живленням|навантаженням|акумами|акумуляторами)"
+          - "що [зараз] вимкнено [і чому]"
+          - "(скільки|на скільки) [ще] (протримаємось|вистачить) [на] [акумах|акумуляторах|заряду]"
+  LoadManagerMode:
+    data:
+      - sentences:
+          - "увімкни {lm_device} примусово"
+          - "примусово увімкни {lm_device}"
+        slots:
+          mode: forced_on
+      - sentences:
+          - "(запусти|увімкни) {lm_device} коли (буде|дадуть) світло"
+        slots:
+          mode: wait_grid
+      - sentences:
+          - "(запусти|увімкни) {lm_device} (зараз|негайно)"
+        slots:
+          mode: start_now
+      - sentences:
+          - "поверни {lm_device} [в] (авто|автоматичний режим|автоматику)"
+        slots:
+          mode: auto
+  LoadManagerWhy:
+    data:
+      - sentences:
+          - "чому (вимкнувся|вимкнулась|вимкнулось|вимкнено) {lm_device}"
+lists:
+  lm_device:
+    wildcard: true
